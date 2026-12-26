@@ -1,0 +1,179 @@
+﻿<style>
+    body {
+        font-family: Microsoft YaHei, sans-serif;
+        background-color: #fff7e6;
+        padding: 30px;
+    }
+
+    h1 {
+        color: #ff7a00;
+        text-align: center;
+    }
+
+    h2 {
+        color: #ff7a00;
+        text-align: center;
+    }
+
+    p {
+        color: #555;
+        text-align: center;
+        font-size: 18px;
+    }
+
+    a {
+        display: inline-block;
+        margin: 10px;
+        padding: 12px 22px;
+        background-color: #4c9aff;
+        color: white;
+        text-decoration: none;
+        border-radius: 999px;
+        font-size: 17px;
+    }
+
+        a:hover {
+            background-color: #2f7fe0;
+        }
+
+    .question {
+        background-color: white;
+        border: 2px solid #ffe0a3;
+        border-radius: 16px;
+        padding: 20px;
+        margin: 20px auto;
+        max-width: 760px;
+    }
+
+        .question h3 {
+            color: #333;
+        }
+
+    label {
+        display: block;
+        background-color: #f7f7f7;
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+        label:hover {
+            background-color: #eaf4ff;
+        }
+
+    button {
+        display: block;
+        margin: 20px auto;
+        border: none;
+        background-color: #ff7a00;
+        color: white;
+        font-size: 18px;
+        padding: 14px 32px;
+        border-radius: 999px;
+        cursor: pointer;
+    }
+
+    #result {
+        max-width: 760px;
+        margin: 20px auto;
+        background-color: #eefaf0;
+        border-radius: 16px;
+        padding: 20px;
+        display: none;
+    }
+
+    .pinyin {
+        font-size: 28px;
+        color: #ff7a00;
+        font-weight: bold;
+        letter-spacing: 6px;
+    }
+</style>
+
+<h1>幼儿中文拼音趣味作业与测验</h1>
+<p>小朋友，快来完成拼音小挑战吧！</p>
+
+<div style="text-align:center;">
+    <a href="https://www.xhzdian.com/english" target="_blank">中英新华字典</a>
+    <a href="https://www.doubao.com" target="_blank">AI辅助学习</a>
+</div>
+
+<h2>一、拼音读一读</h2>
+
+<div class="question">
+    <h3>请小朋友读一读下面的拼音：</h3>
+    <p class="pinyin">b p m f　a o e　ai ei ui　yi wu yu</p>
+    <p>读完后，可以点击“AI辅助学习”，让 AI 帮你检查发音。</p>
+</div>
+
+<h2>二、拼音小测验</h2>
+
+<div class="question">
+    <h3>1. 下面哪个是声母？</h3>
+    <label><input type="radio" name="q1" value="A"> A. a</label>
+    <label><input type="radio" name="q1" value="B"> B. b</label>
+    <label><input type="radio" name="q1" value="C"> C. o</label>
+    <label><input type="radio" name="q1" value="D"> D. e</label>
+</div>
+
+<div class="question">
+    <h3>2. “mā”对应的汉字是哪一个？</h3>
+    <label><input type="radio" name="q2" value="A"> A. 马</label>
+    <label><input type="radio" name="q2" value="B"> B. 妈</label>
+    <label><input type="radio" name="q2" value="C"> C. 麻</label>
+    <label><input type="radio" name="q2" value="D"> D. 骂</label>
+</div>
+
+<div class="question">
+    <h3>3. 下面哪个是整体认读音节？</h3>
+    <label><input type="radio" name="q3" value="A"> A. yi</label>
+    <label><input type="radio" name="q3" value="B"> B. ba</label>
+    <label><input type="radio" name="q3" value="C"> C. ma</label>
+    <label><input type="radio" name="q3" value="D"> D. po</label>
+</div>
+
+<div class="question">
+    <h3>4. “p”和“o”拼在一起，正确的音节是？</h3>
+    <label><input type="radio" name="q4" value="A"> A. po</label>
+    <label><input type="radio" name="q4" value="B"> B. bo</label>
+    <label><input type="radio" name="q4" value="C"> C. mo</label>
+    <label><input type="radio" name="q4" value="D"> D. fo</label>
+</div>
+
+<div class="question">
+    <h3>5. 下面哪个是复韵母？</h3>
+    <label><input type="radio" name="q5" value="A"> A. a</label>
+    <label><input type="radio" name="q5" value="B"> B. ai</label>
+    <label><input type="radio" name="q5" value="C"> C. i</label>
+    <label><input type="radio" name="q5" value="D"> D. u</label>
+</div>
+
+<button type="button" onclick="checkAnswers()">提交答案</button>
+<div id="result"></div>
+
+<script>
+function checkAnswers() {
+        var answers = ["B", "B", "A", "A", "B"];
+        var score = 0;
+        var text = "";
+
+        for (var i = 1; i <= 5; i++) {
+            var selected = document.querySelector('input[name="q' + i + '"]:checked');
+            if (!selected) {
+                text += "<p>第" + i + "题没有作答。</p>";
+                continue;
+            }
+            if (selected.value === answers[i - 1]) {
+                score++;
+                text += "<p style='color:green'>第" + i + "题回答正确！</p>";
+            } else {
+                text += "<p style='color:red'>第" + i + "题回答错误，正确答案是" + answers[i - 1] + "。</p>";
+            }
+        }
+
+        var result = document.getElementById("result");
+        result.style.display = "block";
+        result.innerHTML = "<h2>测验结果</h2><p>你的得分是：" + score + " / 5</p>" + text;
+}
+</script>
